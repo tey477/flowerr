@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* intro */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+h1 {
+    opacity: 0;
+    animation: fadeIn 3s forwards;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(90deg, #ff9ebc, #ffc0cb);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 15px pink;
+}
+
+.scene { display: none; }
+
+.title {
+    position: absolute;
+    top: 8%;
+    width: 100%;
+    font-size: 26px;
+    letter-spacing: 2px;
+}
+
+/* bunga bawah */
+.flower {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+/* batang */
+.stem {
+    transform-origin: bottom;
+    transform: scaleY(0);
+    animation: growStem 1s ease forwards;
+}
+
+/* daun */
+.leaf {
+    opacity: 0;
+    transform: scale(0.5);
+    animation: growLeaf 0.8s ease forwards;
+}
+
+/* bunga */
+.bloom path {
+    transform-origin: 50% 100%;
+    transform: scaleY(0);
+    animation: bloom 0.8s ease forwards;
+}
+
+/* delay */
+.plant > g:nth-child(1) .stem { animation-delay: 0s; }
+.plant > g:nth-child(1) .leaf { animation-delay: 0.6s; }
+.plant > g:nth-child(1) .bloom path { animation-delay: 1.2s; }
+
+.plant > g:nth-child(2) .stem { animation-delay: 0.4s; }
+.plant > g:nth-child(2) .leaf { animation-delay: 1s; }
+.plant > g:nth-child(2) .bloom path { animation-delay: 1.6s; }
+
+.plant > g:nth-child(3) .stem { animation-delay: 0.8s; }
+.plant > g:nth-child(3) .leaf { animation-delay: 1.4s; }
+.plant > g:nth-child(3) .bloom path { animation-delay: 2s; }
+
+@keyframes growStem {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}
+
+@keyframes growLeaf {
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bloom {
+    from { transform: scaleY(0); opacity: 0; }
+    to { transform: scaleY(1); opacity: 1; }
+}
+
+/* goyang */
+.plant {
+    animation: sway 5s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+@keyframes sway {
+    0% { transform: rotate(-1deg); }
+    50% { transform: rotate(1deg); }
+    100% { transform: rotate(-1deg); }
+}
+
+/* hearts */
+.heart {
+    position: absolute;
+    color: pink;
+    animation: floatHeart linear forwards;
+    opacity: 0;
+}
+
+@keyframes floatHeart {
+    0% { transform: translateY(0); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-250px); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="start">
+    <h1>this is for my one and my only love</h1>
+    <button onclick="startLove()">click</button>
+</div>
+
+<div class="scene" id="scene">
+
+<div class="title">I LOVE U WITH ALL OF MY HEART</div>
+
+<div class="flower">
+<svg width="100%" height="350" viewBox="0 0 320 350" preserveAspectRatio="none">
+
+<defs>
+    <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4caf50"/>
+        <stop offset="100%" stop-color="#1b5e20"/>
+    </linearGradient>
+
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#8be28b"/>
+        <stop offset="100%" stop-color="#2e7d32"/>
+    </linearGradient>
+
+    <linearGradient id="pinkTulip" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffc0cb"/>
+        <stop offset="100%" stop-color="#ff4d6d"/>
+    </linearGradient>
+
+    <linearGradient id="whiteTulip" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="100%" stop-color="#ffd6e0"/>
+    </linearGradient>
+</defs>
+
+<!-- 🌱 RUMPUT FULL -->
+<rect x="0" y="270" width="320" height="80" fill="url(#grassGrad)"/>
+
+<!-- tekstur -->
+<path d="M0 280 Q20 260 40 280 T80 280 T120 280 T160 280 T200 280 T240 280 T280 280 T320 280"
+      fill="none" stroke="#145a32" stroke-width="2"/>
+
+<path d="M0 300 Q30 280 60 300 T120 300 T180 300 T240 300 T300 300"
+      fill="none" stroke="#2e7d32" stroke-width="2"/>
+
+<!-- tanaman -->
+<g class="plant">
+
+<g transform="translate(60,0)">
+    <rect class="stem" x="48" y="170" width="6" height="130" fill="url(#leafGrad)"/>
+    <path class="leaf" d="M50 230 C10 210, 20 290, 50 270" fill="url(#leafGrad)"/>
+    <path class="leaf" d="M50 250 C80 220, 90 310, 50 290" fill="url(#leafGrad)"/>
+
+    <g class="bloom">
+        <path d="M50 90 C30 120, 35 160, 50 170 C65 160,70 120,50 90" fill="url(#pinkTulip)"/>
+        <path d="M50 90 C10 130, 20 170, 50 170" fill="#ffb6c1"/>
+        <path d="M50 90 C90 130, 80 170, 50 170" fill="#ff8fab"/>
+    </g>
+</g>
+
+<g transform="translate(140,0)">
+    <rect class="stem" x="48" y="160" width="6" height="140" fill="url(#leafGrad)"/>
+    <path class="leaf" d="M50 240 C10 210, 20 310, 50 290" fill="url(#leafGrad)"/>
+    <path class="leaf" d="M50 260 C80 230, 90 330, 50 310" fill="url(#leafGrad)"/>
+
+    <g class="bloom">
+        <path d="M50 80 C30 110, 35 160, 50 170 C65 160,70 110,50 80" fill="url(#whiteTulip)"/>
+        <path d="M50 80 C10 130, 20 170, 50 170" fill="#ffe4ec"/>
+        <path d="M50 80 C90 130, 80 170, 50 170" fill="#ffc0cb"/>
+    </g>
+</g>
+
+<g transform="translate(220,0)">
+    <rect class="stem" x="48" y="170" width="6" height="130" fill="url(#leafGrad)"/>
+    <path class="leaf" d="M50 230 C10 210, 20 290, 50 270" fill="url(#leafGrad)"/>
+    <path class="leaf" d="M50 250 C80 220, 90 310, 50 290" fill="url(#leafGrad)"/>
+
+    <g class="bloom">
+        <path d="M50 90 C30 120, 35 160, 50 170 C65 160,70 120,50 90" fill="url(#pinkTulip)"/>
+        <path d="M50 90 C10 130, 20 170, 50 170" fill="#ffb6c1"/>
+        <path d="M50 90 C90 130, 80 170, 50 170" fill="#ff8fab"/>
+    </g>
+</g>
+
+</g>
+</svg>
+</div>
+
+</div>
+
+<script>
+function startLove() {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("scene").style.display = "block";
+    setInterval(createHeart, 200);
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = (window.innerHeight - 20) + "px";
+    heart.style.fontSize = (Math.random() * 25 + 10) + "px";
+
+    const duration = Math.random() * 2 + 3;
+    heart.style.animationDuration = duration + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), duration * 1000);
+}
+</script>
+
+</body>
+</html>
+
